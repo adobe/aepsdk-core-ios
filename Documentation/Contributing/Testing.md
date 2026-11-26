@@ -1,0 +1,60 @@
+# Running tests and using AEPTestUtils
+
+## Where the test code lives
+
+| Code | Location | Shipped? |
+| --- | --- | --- |
+| SDK sources (`AEPCore`, `AEPServices`, `AEPIdentity`, `AEPLifecycle`, `AEPSignal`) | `AEP*/Sources` | Yes (`Package.swift`) |
+| Shared test utilities (`AEPTestUtils`: `TestableExtensionRuntime`, `MockNetworkService`, `TestBase`, `AnyCodableAsserts`, ...) | [aepsdk-testutils-ios](https://github.com/adobe/aepsdk-testutils-ios) | No. It is a separate, test-only SPM package. |
+| Core-private fixtures (`AEPCoreMocks`, `AEPServicesMocks`) | `AEPCore/Mocks`, `AEPServices/Mocks` | No |
+| Tests | `AEP*/Tests`, `AEPIntegrationTests` | No |
+
+`AEPTestUtils` depends on `AEPCore`. Core must therefore **never** depend on `AEPTestUtils` in `Package.swift`, because that would create a dependency cycle and ship test code to every consumer. Instead, core's tests run from a dedicated test project that references both packages:
+
+```
+TestApps/AEPCoreSPMTests/AEPCoreSPMTests.xcodeproj
+├── local package: ../..                          (this repository: AEPCore, AEPServices, ...)
+├── local package: ../../../aepsdk-testutils-ios  (AEPTestUtils)
+├── remote package: aepsdk-rulesengine-ios        (for @testable import AEPRulesEngine)
+├── static libraries: AEPCoreMocks, AEPServicesMocks (core-private fixtures)
+└── unit test bundles: AEPCoreTests, AEPServicesTests, AEPIdentityTests,
+                       AEPLifecycleTests, AEPSignalTests, AEPIntegrationTests
+```
+
+Because both local packages are part of the same project, SPM resolves a single copy of `AEPCore`. `AEPTestUtils`'s own dependency on `aepsdk-core-ios` is satisfied by this checkout. This works only when the core checkout folder is named `aepsdk-core-ios`, because SPM derives a local package's identity from its folder name.
+
+## Setup
+
+Check out both repositories side by side:
+
+```
+<workspace>/
+├── aepsdk-core-ios/
+└── aepsdk-testutils-ios/
+```
+
+## Running tests
+
+```bash
+make test-all                 # all test bundles, iOS
+make test-all-tvos            # all test bundles, tvOS
+make aep-core-unit-test       # one bundle (also: aep-services/-identity/-lifecycle/-signal-unit-test, integration-test, *-tvos-*)
+make check-test-setup         # guard: no test code/dependencies in the shipped package; test project membership is complete
+```
+
+You can also open `TestApps/AEPCoreSPMTests/AEPCoreSPMTests.xcodeproj` in Xcode and use the `AEPCoreSPMTests-All` scheme, or a per-bundle scheme. Tests use the `Debug` configuration only, because `@testable import` requires testability, which SPM enables only in Debug.
+
+> [!WARNING]
+> If the repositories live in a privacy-protected folder (`~/Documents`, `~/Desktop`, `~/Downloads`), the simulator may fail to load the test bundles with *"Failed to create a bundle instance"*. Keep DerivedData outside those folders, for example: `make test-all TEST_DERIVED_DATA=~/Library/Developer/Xcode/DerivedData/AEPCoreSPMTests`.
+
+## Adding test code
+
+* **New test file:** add it to the matching test target in `AEPCoreSPMTests.xcodeproj`. `make check-test-setup` fails if any `.swift` file under `AEP*/Tests`, `AEP*/Mocks` or `AEPIntegrationTests` is not part of the test project.
+* **Fixture used only by core's tests:** place it in `AEPServices/Mocks` (dependencies on `AEPServices` only) or `AEPCore/Mocks`, and add it to the `AEPServicesMocks` and/or `AEPCoreMocks` target.
+* **Utility useful to other extensions:** contribute it to [aepsdk-testutils-ios](https://github.com/adobe/aepsdk-testutils-ios) and import it with `import AEPTestUtils` (or `@testable import AEPTestUtils`).
+
+## Making core changes that affect AEPTestUtils
+
+1. Make the core change and the matching `aepsdk-testutils-ios` change on branches in both repositories.
+2. Run the tests in both repositories against the side-by-side local checkouts (see [Setup](#setup)).
+3. Release core first, then release `aepsdk-testutils-ios`, raising its minimum `aepsdk-core-ios` version if needed.
