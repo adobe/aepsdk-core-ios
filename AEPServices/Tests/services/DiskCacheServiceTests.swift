@@ -12,6 +12,7 @@
 
 @testable import AEPServices
 import AEPServicesMocks
+import AEPTestUtils
 import XCTest
 
 /// Test type to ensure we can cache codable types

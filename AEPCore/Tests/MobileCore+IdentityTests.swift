@@ -13,6 +13,7 @@ import XCTest
 
 @testable import AEPCore
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 
 class MobileCore_IdentityTests: XCTestCase {
     override func setUp() {

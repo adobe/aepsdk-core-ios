@@ -17,6 +17,7 @@ import AEPSignal
 
 @testable import AEPCore
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 @testable import AEPServices
 
 @available(iOSApplicationExtension, unavailable)

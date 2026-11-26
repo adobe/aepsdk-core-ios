@@ -16,6 +16,7 @@ import AEPServices
 
 @testable import AEPCore
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 
 class ConfigurationStateTests: XCTestCase, AnyCodableAsserts {
     var configState: ConfigurationState!

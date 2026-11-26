@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme
+   LastUpgradeVersion = "1600"
+   version = "1.3">
+   <BuildAction
+      parallelizeBuildables = "YES"
+      buildImplicitDependencies = "YES">
+      <BuildActionEntries>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7FE1CC1C9FF76584D505478F"
+               BuildableName = "AEPCoreTests.xctest"
+               BlueprintName = "AEPCoreTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9D802370CE529066B533DEB9"
+               BuildableName = "AEPServicesTests.xctest"
+               BlueprintName = "AEPServicesTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AF4B4F89EC4D84C6206CB7BE"
+               BuildableName = "AEPIdentityTests.xctest"
+               BlueprintName = "AEPIdentityTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "316CA0C6648FD0EDD00972AF"
+               BuildableName = "AEPLifecycleTests.xctest"
+               BlueprintName = "AEPLifecycleTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "5FBA97EA7A42FA205E1C6C07"
+               BuildableName = "AEPSignalTests.xctest"
+               BlueprintName = "AEPSignalTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "0D19074D94E305FA38583FAC"
+               BuildableName = "AEPIntegrationTests.xctest"
+               BlueprintName = "AEPIntegrationTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      codeCoverageEnabled = "YES">
+      <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7FE1CC1C9FF76584D505478F"
+               BuildableName = "AEPCoreTests.xctest"
+               BlueprintName = "AEPCoreTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+            <SkippedTests>
+               <Test
+                  Identifier = "AEPCoreTests/testDispatchEventWithResponseCallbackSimple()">
+               </Test>
+               <Test
+                  Identifier = "IdentityStateTests/testSyncIdentifiersHappyPushID()">
+               </Test>
+            </SkippedTests>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9D802370CE529066B533DEB9"
+               BuildableName = "AEPServicesTests.xctest"
+               BlueprintName = "AEPServicesTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+            <SkippedTests>
+               <Test
+                  Identifier = "FileUnzipperTest/testLargeUnzipPerformance()">
+               </Test>
+            </SkippedTests>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AF4B4F89EC4D84C6206CB7BE"
+               BuildableName = "AEPIdentityTests.xctest"
+               BlueprintName = "AEPIdentityTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "316CA0C6648FD0EDD00972AF"
+               BuildableName = "AEPLifecycleTests.xctest"
+               BlueprintName = "AEPLifecycleTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "5FBA97EA7A42FA205E1C6C07"
+               BuildableName = "AEPSignalTests.xctest"
+               BlueprintName = "AEPSignalTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "0D19074D94E305FA38583FAC"
+               BuildableName = "AEPIntegrationTests.xctest"
+               BlueprintName = "AEPIntegrationTests"
+               ReferencedContainer = "container:AEPCoreSPMTests.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
+   </TestAction>
+   <LaunchAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      launchStyle = "0"
+      useCustomWorkingDirectory = "NO"
+      ignoresPersistentStateOnLaunch = "NO"
+      debugDocumentVersioning = "YES"
+      debugServiceExtension = "internal"
+      allowLocationSimulation = "YES">
+   </LaunchAction>
+   <ProfileAction
+      buildConfiguration = "Debug"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      savedToolIdentifier = ""
+      useCustomWorkingDirectory = "NO"
+      debugDocumentVersioning = "YES">
+   </ProfileAction>
+   <AnalyzeAction
+      buildConfiguration = "Debug">
+   </AnalyzeAction>
+   <ArchiveAction
+      buildConfiguration = "Debug"
+      revealArchiveInOrganizer = "YES">
+   </ArchiveAction>
+</Scheme>

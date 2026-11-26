@@ -15,6 +15,7 @@
     import XCTest
     import UIKit
     import AEPServicesMocks
+import AEPTestUtils
 
     @available(iOSApplicationExtension, unavailable)
     class FloatingButtonTests : XCTestCase {

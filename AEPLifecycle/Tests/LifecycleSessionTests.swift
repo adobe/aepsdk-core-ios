@@ -15,6 +15,7 @@ import XCTest
 import AEPServices
 
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 @testable import AEPLifecycle
 
 class LifecycleSessionTests: XCTestCase {

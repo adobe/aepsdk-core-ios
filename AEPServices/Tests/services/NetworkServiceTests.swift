@@ -12,6 +12,7 @@
 
 @testable import AEPServices
 import AEPServicesMocks
+import AEPTestUtils
 import XCTest
 
 let testBody = "{\"test\": \"json\"\"}"

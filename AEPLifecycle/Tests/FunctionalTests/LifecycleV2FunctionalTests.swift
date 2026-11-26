@@ -14,6 +14,7 @@ import XCTest
 
 import AEPCore
 import AEPCoreMocks
+import AEPTestUtils
 import AEPServices
 
 @testable import AEPLifecycle
