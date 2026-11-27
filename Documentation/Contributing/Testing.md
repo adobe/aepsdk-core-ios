@@ -53,6 +53,15 @@ You can also open `TestApps/AEPCoreSPMTests/AEPCoreSPMTests.xcodeproj` in Xcode 
 * **Fixture used only by core's tests:** place it in `AEPServices/Mocks` (dependencies on `AEPServices` only) or `AEPCore/Mocks`, and add it to the `AEPServicesMocks` and/or `AEPCoreMocks` target.
 * **Utility useful to other extensions:** contribute it to [aepsdk-testutils-ios](https://github.com/adobe/aepsdk-testutils-ios) and import it with `import AEPTestUtils` (or `@testable import AEPTestUtils`).
 
+## Sample apps
+
+The sample apps (`TestApp_Swift`, `TestApp_Objc`, their tvOS variants, `TestAppExtension`, `E2E_Swift`, `PerformanceApp`) live in `TestApps/AEPCoreTestApp.xcodeproj`. They consume this repository through Swift Package Manager (local package `..`), not CocoaPods.
+
+* Open `TestApps/AEPCoreTestApp.xcodeproj` directly, **not** through `AEPCore.xcworkspace`. The workspace contains the `AEPCore` framework targets, which would produce a second `AEPCore` module.
+* Build all apps from the command line with `make build-sample-apps`.
+
+`AEPCore.xcworkspace` and the `Podfile` are still used to build the release XCFrameworks (`make archive`). An SPM-linked `AEPRulesEngine` would be statically embedded into `AEPCore.framework` and would not produce the separate `AEPRulesEngine.xcframework` that is shipped today.
+
 ## Making core changes that affect AEPTestUtils
 
 1. Make the core change and the matching `aepsdk-testutils-ios` change on branches in both repositories.

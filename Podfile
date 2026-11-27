@@ -23,21 +23,6 @@ def core_dev
   pod 'AEPRulesEngine', :git => 'https://github.com/adobe/aepsdk-rulesengine-ios.git', :branch => 'dev-v5.0.0'
 end
 
-def testapp_main
-  project 'TestApps/AEPCoreTestApp.xcodeproj'
-  pod 'AEPRulesEngine', :git => 'https://github.com/adobe/aepsdk-rulesengine-ios.git', :branch => 'main'
-end
-
-def testapp_staging
-  project 'TestApps/AEPCoreTestApp.xcodeproj'
-  pod 'AEPRulesEngine', :git => 'https://github.com/adobe/aepsdk-rulesengine-ios.git', :branch => 'staging'
-end
-
-def testapp_dev
-  project 'TestApps/AEPCoreTestApp.xcodeproj'
-  pod 'AEPRulesEngine', :git => 'https://github.com/adobe/aepsdk-rulesengine-ios.git', :branch => 'dev-v5.0.0'
-end
-
 target 'AEPCore' do
   core_main
 end
@@ -54,35 +39,7 @@ target 'AEPLifecycle' do
   core_main
 end
 
-# TestApps project dependencies
-
-target 'TestApp_Swift' do
-  testapp_main
-end
-
-target 'TestApp_Objc' do
-  testapp_main
-end
-
-target 'E2E_Swift' do
-  testapp_main
-end
-
-target 'PerformanceApp' do
-  testapp_main
-end
-
-target 'TestAppExtension' do
-  testapp_main
-end
-
-target 'TestApp_Swift (tvOS)' do
-  testapp_main
-end
-
-target 'TestApp_Objc (tvOS)' do
-  testapp_main
-end
+# Sample apps (TestApps/AEPCoreTestApp.xcodeproj) use Swift Package Manager; see Documentation/Contributing/Testing.md#sample-apps
 
 post_install do |pi|
   pi.pods_project.targets.each do |t|

@@ -127,6 +127,17 @@ test-all-tvos:
 check-test-setup:
 	(sh ./Script/check-test-setup.sh)
 
+SAMPLE_APPS_PROJECT = TestApps/AEPCoreTestApp.xcodeproj
+
+build-sample-apps:
+	@echo "######################################################################"
+	@echo "### Building sample apps (SPM)"
+	@echo "######################################################################"
+	for scheme in TestApp_Swift TestApp_Objc E2E_Swift PerformanceApp; do \
+		xcodebuild build -project $(SAMPLE_APPS_PROJECT) -scheme $$scheme -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA) CODE_SIGNING_ALLOWED=NO || exit 1; \
+	done
+	xcodebuild build -project $(SAMPLE_APPS_PROJECT) -scheme "TestApp_Objc (tvOS)" -destination "generic/platform=tvOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA) CODE_SIGNING_ALLOWED=NO
+
 integration-tvos-test:
 	@echo "######################################################################"
 	@echo "### Integration Testing tvOS"
