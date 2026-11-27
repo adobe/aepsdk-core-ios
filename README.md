@@ -1,11 +1,5 @@
 # Adobe Experience Platform Core SDK
 
-[![CocoaPods](https://img.shields.io/github/v/release/adobe/aepsdk-core-ios?label=AEPCore&logo=apple&logoColor=white&color=orange&sort=semver)](https://cocoapods.org/pods/AEPCore)
-[![CocoaPods](https://img.shields.io/github/v/release/adobe/aepsdk-core-ios?label=AEPServices&logo=apple&logoColor=white&color=orange&sort=semver)](https://cocoapods.org/pods/AEPServices)
-[![CocoaPods](https://img.shields.io/github/v/release/adobe/aepsdk-core-ios?label=AEPLifecycle&logo=apple&logoColor=white&color=orange&sort=semver)](https://cocoapods.org/pods/AEPLifecycle)
-[![CocoaPods](https://img.shields.io/github/v/release/adobe/aepsdk-core-ios?label=AEPIdentity&logo=apple&logoColor=white&color=orange&sort=semver)](https://cocoapods.org/pods/AEPIdentity)
-[![CocoaPods](https://img.shields.io/github/v/release/adobe/aepsdk-core-ios?label=AEPSignal&logo=apple&logoColor=white&color=orange&sort=semver)](https://cocoapods.org/pods/AEPSignal)
-
 [![SPM](https://img.shields.io/github/v/release/adobe/aepsdk-core-ios?label=SPM&logo=apple&logoColor=white&color=orange&sort=semver)](https://github.com/adobe/aepsdk-core-ios/releases)
 [![CircleCI](https://img.shields.io/circleci/project/github/adobe/aepsdk-core-ios/master.svg?logo=circleci)](https://circleci.com/gh/adobe/workflows/aepsdk-core-ios)
 [![Code Coverage](https://img.shields.io/codecov/c/github/adobe/aepsdk-core-ios/main.svg?logo=codecov)](https://codecov.io/gh/adobe/aepsdk-core-ios/branch/main)
@@ -31,31 +25,6 @@ The `AEPCore`, `AEPServices`, and `AEPIdentity` extensions represent the foundat
 ## Installation
 These are currently the supported installation options:
 
-### [CocoaPods](https://guides.cocoapods.org/using/using-cocoapods.html)
-```ruby
-# Podfile
-use_frameworks!
-
-# for app development, include all the following pods
-target 'YOUR_TARGET_NAME' do
-    pod 'AEPCore'
-    pod 'AEPLifecycle'
-    pod 'AEPIdentity'
-    pod 'AEPSignal'
-end
-
-# for extension development, include AEPCore and its dependencies
-target 'YOUR_TARGET_NAME' do
-    pod 'AEPCore'
-end
-```
-
-Replace `YOUR_TARGET_NAME` and then, in the `Podfile` directory, type:
-
-```bash
-$ pod install
-```
-
 ### [Swift Package Manager](https://github.com/apple/swift-package-manager)
 
 To add the AEPCore Package to your application, from the Xcode menu select:
@@ -76,7 +45,7 @@ dependencies: [
 
 ### Project Reference
 
-Include `AEPCore.xcodeproj` in the targeted Xcode project and link all necessary libraries to your app target.
+Run `make setup-deps` (it checks out the `AEPRulesEngine` sources into `.deps/`), then include `AEPCore.xcodeproj` in the targeted Xcode project and link all necessary libraries to your app target.
 
 ### Binaries
 

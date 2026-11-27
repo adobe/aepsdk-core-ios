@@ -9,6 +9,11 @@ AEPSIGNAL_TARGET_NAME = AEPSignal
 AEPRULESENGINE_TARGET_NAME = AEPRulesEngine
 AEPINTEGRATION_TEST_TARGET_NAME = AEPIntegrationTests
 
+# AEPRulesEngine is built from source as a framework target in AEPCore.xcodeproj (for the release XCFrameworks).
+# Its version is the minimum version declared in Package.swift; `make setup-deps` clones that tag into .deps/.
+RULES_ENGINE_VERSION ?= $(shell sed -nE 's/.*aepsdk-rulesengine-ios.git".*from: "([0-9.]+)".*/\1/p' Package.swift)
+RULES_ENGINE_DIR = .deps/aepsdk-rulesengine-ios
+
 # SPM-based test project (tests + private fixtures; AEPTestUtils comes from aepsdk-testutils-ios)
 TEST_PROJECT = TestApps/AEPCoreSPMTests/AEPCoreSPMTests.xcodeproj
 TEST_DERIVED_DATA ?= build/out
@@ -144,21 +149,22 @@ integration-tvos-test:
 	@echo "######################################################################"
 	xcodebuild test -project $(TEST_PROJECT) -scheme $(AEPINTEGRATION_TEST_TARGET_NAME) -destination $(TVOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -enableCodeCoverage YES
 
-pod-install:
-	pod install --repo-update
-
-ci-pod-install:
-	bundle exec pod install --repo-update
+setup-deps:
+	@if [ "$$(git -C $(RULES_ENGINE_DIR) describe --tags --exact-match 2>/dev/null)" != "$(RULES_ENGINE_VERSION)" ]; then \
+		rm -rf $(RULES_ENGINE_DIR); \
+		git clone --quiet --depth 1 --branch $(RULES_ENGINE_VERSION) https://github.com/adobe/aepsdk-rulesengine-ios.git $(RULES_ENGINE_DIR); \
+	fi
+	@echo "AEPRulesEngine $(RULES_ENGINE_VERSION) sources: $(RULES_ENGINE_DIR)"
 
 # Targets - archive
 
-archive: pod-install _archive
+archive: setup-deps _archive
 
-archive-ios: pod-install _archive-ios
+archive-ios: setup-deps _archive-ios
 
-ci-archive: ci-pod-install _archive
+ci-archive: archive
 
-ci-archive-ios: ci-pod-install _archive-ios
+ci-archive-ios: archive-ios
 
 _archive: clean build-ios build-tvos
 	xcodebuild -create-xcframework -framework $(SIMULATOR_ARCHIVE_PATH)$(AEPSERVICES_TARGET_NAME).framework -debug-symbols $(SIMULATOR_ARCHIVE_DSYM_PATH)$(AEPSERVICES_TARGET_NAME).framework.dSYM \
@@ -201,12 +207,12 @@ _archive-ios: clean build-ios
 	-framework $(IOS_ARCHIVE_PATH)$(AEPRULESENGINE_TARGET_NAME).framework -debug-symbols $(IOS_ARCHIVE_DSYM_PATH)$(AEPRULESENGINE_TARGET_NAME).framework.dSYM -output ./build/$(AEPRULESENGINE_TARGET_NAME).xcframework
 
 build-ios:
-	xcodebuild archive -workspace AEPCore.xcworkspace -scheme AEP-All -archivePath "./build/ios.xcarchive" -sdk iphoneos -destination="iOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
-	xcodebuild archive -workspace AEPCore.xcworkspace -scheme AEP-All -archivePath "./build/ios_simulator.xcarchive" -sdk iphonesimulator -destination="iOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
+	xcodebuild archive -project AEPCore.xcodeproj -scheme AEP-All -archivePath "./build/ios.xcarchive" -sdk iphoneos -destination="iOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES AEP_RULES_ENGINE_VERSION=$(RULES_ENGINE_VERSION)
+	xcodebuild archive -project AEPCore.xcodeproj -scheme AEP-All -archivePath "./build/ios_simulator.xcarchive" -sdk iphonesimulator -destination="iOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES AEP_RULES_ENGINE_VERSION=$(RULES_ENGINE_VERSION)
 
 build-tvos:
-	xcodebuild archive -workspace AEPCore.xcworkspace -scheme AEP-All -archivePath "./build/tvos.xcarchive" -sdk appletvos -destination="tvOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
-	xcodebuild archive -workspace AEPCore.xcworkspace -scheme AEP-All -archivePath "./build/tvos_simulator.xcarchive" -sdk appletvsimulator -destination="tvOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
+	xcodebuild archive -project AEPCore.xcodeproj -scheme AEP-All -archivePath "./build/tvos.xcarchive" -sdk appletvos -destination="tvOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES AEP_RULES_ENGINE_VERSION=$(RULES_ENGINE_VERSION)
+	xcodebuild archive -project AEPCore.xcodeproj -scheme AEP-All -archivePath "./build/tvos_simulator.xcarchive" -sdk appletvsimulator -destination="tvOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES AEP_RULES_ENGINE_VERSION=$(RULES_ENGINE_VERSION)
 
 zip:
 	cd build && zip -r -X $(AEPCORE_TARGET_NAME).xcframework.zip $(AEPCORE_TARGET_NAME).xcframework/
@@ -232,10 +238,10 @@ swift-format:
 	swiftformat . --swiftversion 5.10
 
 lint-autocorrect:	
-	./Pods/SwiftLint/swiftlint --fix
+	swiftlint --fix
 
 lint:
-	./Pods/SwiftLint/swiftlint lint
+	swiftlint lint
 
 checkFormat:
 	swiftformat . --lint --swiftversion 5.10
@@ -244,34 +250,6 @@ loc:
 	# use the following brew command to install cloc
 	# brew install cloc
 	cloc AEPSignal/Sources AEPIdentity/Sources AEPLifecycle/Sources AEPCore/Sources AEPServices/Sources	
-
-latest-version:
-	(which jq)
-	(echo "AEPServices - " && pod spec cat AEPServices | jq '.version' | tr -d '"')
-	(echo "AEPCore - " && pod spec cat AEPCore | jq '.version' | tr -d '"')
-	(echo "AEPIdentity - " && pod spec cat AEPIdentity | jq '.version' | tr -d '"')
-	(echo "AEPLifecycle - " && pod spec cat AEPLifecycle | jq '.version' | tr -d '"')
-	(echo "AEPSignal - " && pod spec cat AEPSignal | jq '.version' | tr -d '"')
-
-version-podspec-local:
-	(which jq)
-	(echo "AEPServices - ${BLUE}$(shell pod ipc spec AEPServices.podspec | jq '.version' | tr -d '"')${NC}")
-	(echo "AEPCore - ${BLUE}$(shell pod ipc spec AEPCore.podspec | jq '.version' | tr -d '"')${NC}")
-	(echo "AEPIdentity - ${BLUE}$(shell pod ipc spec AEPIdentity.podspec | jq '.version' | tr -d '"')${NC}")
-	(echo "AEPLifecycle - ${BLUE}$(shell pod ipc spec AEPLifecycle.podspec | jq '.version' | tr -d '"')${NC}")
-	(echo "AEPSignal - ${BLUE}$(shell pod ipc spec AEPSignal.podspec | jq '.version' | tr -d '"')${NC}")
-	
-podspec-local-dependency-version:
-	(which jq)
-	(echo "AEPCore:")
-	(echo " -AEPService: $(shell pod ipc spec AEPCore.podspec | jq '.dependencies.AEPServices[0]'| tr -d '"')")
-	(echo " -AEPRulesEngine: $(shell pod ipc spec AEPCore.podspec | jq '.dependencies.AEPRulesEngine[0]'| tr -d '"')")
-	(echo "AEPIdentity:")
-	(echo " -AEPCore: $(shell pod ipc spec AEPIdentity.podspec | jq '.dependencies.AEPCore[0]'| tr -d '"')")
-	(echo "AEPLifecycle:")
-	(echo " -AEPCore: $(shell pod ipc spec AEPLifecycle.podspec | jq '.dependencies.AEPCore[0]'| tr -d '"')")
-	(echo "AEPSignal:")
-	(echo " -AEPCore: $(shell pod ipc spec AEPSignal.podspec | jq '.dependencies.AEPCore[0]'| tr -d '"')")
 
 version-source-code:
 	(echo "AEPCore - ${BLUE}$(shell cat ./AEPCore/Sources/configuration/ConfigurationConstants.swift | egrep '\s*EXTENSION_VERSION\s*=\s*\"(.*)\"' | ruby -e "puts gets.scan(/\"(.*)\"/)[0] " | tr -d '"')${NC}")
@@ -282,11 +260,10 @@ version-source-code:
 test-SPM-integration:
 	(sh ./Script/test-SPM.sh)
 
+# CocoaPods distribution was removed. Kept as a no-op because the shared release workflow
+# (adobe/aepsdk-commons ios-release.yml) still calls it before building the XCFrameworks.
 test-podspec:
-	(sh ./Script/test-podspec.sh)
-
-pod-lint:
-	(pod lib lint --allow-warnings --verbose --swift-version=5.10)
+	@echo "CocoaPods is no longer supported; skipping podspec verification."
 
 api-check:
 	(sh ./Script/api-check.sh  --check --platform ios)

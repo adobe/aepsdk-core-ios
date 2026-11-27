@@ -97,3 +97,5 @@ iOSInjectionProject/
 Pods/
 
 .vscode/
+# AEPRulesEngine sources for the XCFramework build (make setup-deps)
+.deps/

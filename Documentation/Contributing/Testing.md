@@ -57,10 +57,14 @@ You can also open `TestApps/AEPCoreSPMTests/AEPCoreSPMTests.xcodeproj` in Xcode 
 
 The sample apps (`TestApp_Swift`, `TestApp_Objc`, their tvOS variants, `TestAppExtension`, `E2E_Swift`, `PerformanceApp`) live in `TestApps/AEPCoreTestApp.xcodeproj`. They consume this repository through Swift Package Manager (local package `..`), not CocoaPods.
 
-* Open `TestApps/AEPCoreTestApp.xcodeproj` directly, **not** through `AEPCore.xcworkspace`. The workspace contains the `AEPCore` framework targets, which would produce a second `AEPCore` module.
+* Open `TestApps/AEPCoreTestApp.xcodeproj` on its own. Don't add it to a workspace with `AEPCore.xcodeproj`, because its framework targets would produce a second `AEPCore` module.
 * Build all apps from the command line with `make build-sample-apps`.
 
-`AEPCore.xcworkspace` and the `Podfile` are still used to build the release XCFrameworks (`make archive`). An SPM-linked `AEPRulesEngine` would be statically embedded into `AEPCore.framework` and would not produce the separate `AEPRulesEngine.xcframework` that is shipped today.
+## Release XCFrameworks (no CocoaPods)
+
+The repository doesn't use CocoaPods. `AEPCore.xcodeproj` contains only the framework targets used to build the release XCFrameworks (`make archive`), including an `AEPRulesEngine` framework target. That target compiles the [aepsdk-rulesengine-ios](https://github.com/adobe/aepsdk-rulesengine-ios) sources that `make setup-deps` clones into `.deps/` (gitignored), at the minimum version declared in `Package.swift`. This keeps `AEPRulesEngine.xcframework` a separate, dynamically linked framework, as in previous releases. Linking the SPM product instead would statically embed the rules engine into `AEPCore.framework`.
+
+Run `make setup-deps` before opening `AEPCore.xcodeproj` in Xcode. `make lint` uses `swiftlint` from your `PATH` (`brew install swiftlint`).
 
 ## Making core changes that affect AEPTestUtils
 

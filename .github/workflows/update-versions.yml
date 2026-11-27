@@ -26,7 +26,7 @@ on:
         required: true
 
       rules-engine-dependency:
-        description: 'If a version is provided, update AEPRulesEngine dependency in podspec and Package.swift.'
+        description: 'If a version is provided, update AEPRulesEngine dependency in Package.swift.'
         type: string
         required: false
         default: ''
@@ -44,11 +44,6 @@ jobs:
       paths: >
         AEPCore.xcodeproj/project.pbxproj, 
         Package.swift:swift_spm, 
-        AEPCore.podspec, 
-        AEPIdentity.podspec, 
-        AEPLifecycle.podspec, 
-        AEPSignal.podspec, 
-        AEPServices.podspec, 
         AEPCore/Sources/configuration/ConfigurationConstants.swift, 
         AEPCore/Sources/eventhub/EventHubConstants.swift:swift_version_number, 
         AEPCore/Tests/MobileCoreTests.swift:swift_test_version, 
