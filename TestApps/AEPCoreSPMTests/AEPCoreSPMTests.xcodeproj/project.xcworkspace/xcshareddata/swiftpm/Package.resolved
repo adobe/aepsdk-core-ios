@@ -1,5 +1,5 @@
 {
-  "originHash" : "a93e5c7748ee8a5f1192d547f1879da48c8259ce667141e84b3b1c2a614c8875",
+  "originHash" : "f8f00de714790736669c277524bd17e4e0bb8239e7d560b91242eb57c2389f08",
   "pins" : [
     {
       "identity" : "aepsdk-rulesengine-ios",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "514d2b3787c545bfa6749ffce5dd3e6f560c9319",
         "version" : "5.0.0"
+      }
+    },
+    {
+      "identity" : "aepsdk-testutils-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-testutils-ios.git",
+      "state" : {
+        "branch" : "ios27-spm",
+        "revision" : "965bcc44556267440fe3d89494222fb8c9a651fb"
       }
     }
   ],

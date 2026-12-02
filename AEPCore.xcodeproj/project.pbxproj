@@ -1542,7 +1542,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1130;
-				LastUpgradeCheck = 1520;
+				LastUpgradeCheck = 2700;
 				ORGANIZATIONNAME = Adobe;
 				TargetAttributes = {
 					21CAC0D52422917600C11388 = {

@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -1520,7 +1520,6 @@
 				LastUpgradeCheck = 2700;
 			};
 			buildConfigurationList = 3139E8D0C10059E7C9FBDAE7 /* Build configuration list for PBXProject "AEPCoreSPMTests" */;
-			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
