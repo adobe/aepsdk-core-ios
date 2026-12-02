@@ -38,18 +38,18 @@ GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 
 # CI variables - using values with defaults
-IOS_DEVICE_NAME ?= iPhone 16
+IOS_DEVICE_NAME ?= iPhone 18 Pro
 # If OS version is not specified, uses the first device name match in the list of available simulators
-IOS_VERSION ?= 18.5
+IOS_VERSION ?= 27.0
 ifeq ($(strip $(IOS_VERSION)),)
     IOS_DESTINATION = "platform=iOS Simulator,name=$(IOS_DEVICE_NAME)"
 else
     IOS_DESTINATION = "platform=iOS Simulator,name=$(IOS_DEVICE_NAME),OS=$(IOS_VERSION)"
 endif
 
-TVOS_DEVICE_NAME ?= Apple TV
+TVOS_DEVICE_NAME ?= Apple TV 4K (3rd generation)
 # If OS version is not specified, uses the first device name match in the list of available simulators
-TVOS_VERSION ?= 18.5
+TVOS_VERSION ?= 27.0
 ifeq ($(strip $(TVOS_VERSION)),)
 	TVOS_DESTINATION = "platform=tvOS Simulator,name=$(TVOS_DEVICE_NAME)"
 else
@@ -134,6 +134,7 @@ check-test-setup:
 
 SAMPLE_APPS_PROJECT = TestApps/AEPCoreTestApp.xcodeproj
 
+# Builds every sample app (iOS and tvOS) and the UI test bundles of the sample app project.
 build-sample-apps:
 	@echo "######################################################################"
 	@echo "### Building sample apps (SPM)"
@@ -141,7 +142,17 @@ build-sample-apps:
 	for scheme in TestApp_Swift TestApp_Objc E2E_Swift PerformanceApp; do \
 		xcodebuild build -project $(SAMPLE_APPS_PROJECT) -scheme $$scheme -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA) CODE_SIGNING_ALLOWED=NO || exit 1; \
 	done
-	xcodebuild build -project $(SAMPLE_APPS_PROJECT) -scheme "TestApp_Objc (tvOS)" -destination "generic/platform=tvOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA) CODE_SIGNING_ALLOWED=NO
+	for scheme in "TestApp_Swift (tvOS)" "TestApp_Objc (tvOS)"; do \
+		xcodebuild build -project $(SAMPLE_APPS_PROJECT) -scheme "$$scheme" -destination "generic/platform=tvOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA) CODE_SIGNING_ALLOWED=NO || exit 1; \
+	done
+	for scheme in E2E_SwiftUITests PerformanceTests; do \
+		xcodebuild build-for-testing -project $(SAMPLE_APPS_PROJECT) -scheme $$scheme -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA) CODE_SIGNING_ALLOWED=NO || exit 1; \
+	done
+
+# Verifies the package still builds with the minimum supported toolchain (run on Xcode 15.4 in CI).
+build-min-toolchain:
+	xcodebuild build -scheme AEPCore-Package -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA)-min
+	xcodebuild build -scheme AEPCore-Package -destination "generic/platform=tvOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA)-min
 
 integration-tvos-test:
 	@echo "######################################################################"
