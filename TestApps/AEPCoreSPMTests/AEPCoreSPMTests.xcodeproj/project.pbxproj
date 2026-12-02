@@ -1531,7 +1531,7 @@
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
 				42C03964686CCFEB84BC669A /* XCLocalSwiftPackageReference ".." */,
-				3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */,
+				3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */,
 				F13C51DCA79DC29E55CCEEED /* XCRemoteSwiftPackageReference "aepsdk-rulesengine-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -2228,10 +2228,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../aepsdk-testutils-ios";
-		};
 		42C03964686CCFEB84BC669A /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../..;
@@ -2239,6 +2235,14 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-testutils-ios.git";
+			requirement = {
+				branch = "ios27-spm";
+				kind = branch;
+			};
+		};
 		F13C51DCA79DC29E55CCEEED /* XCRemoteSwiftPackageReference "aepsdk-rulesengine-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/adobe/aepsdk-rulesengine-ios.git";
@@ -2332,7 +2336,7 @@
 		};
 		8712934DF1E1A5CBBAD8B6BC /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = 3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		977AF9013229C5EE81B36F58 /* AEPCore */ = {
@@ -2342,12 +2346,12 @@
 		};
 		99127C011B0D53F622110D04 /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = 3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		9B141AD029C2AC39FC961960 /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = 3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		A8FF1CB9BC9B09F9B94B28CB /* AEPSignal */ = {
@@ -2372,17 +2376,17 @@
 		};
 		D27295B998C63C9191E69E39 /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = 3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		DFC512B7928DB81B2AF9F899 /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = 3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		E0673A95ABEC807449EF65AF /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 3D3609E5518FC1D8615BCFF5 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = 3D3609E5518FC1D8615BCFF5 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		ECE35FFFDFDA3005AF75E9B3 /* AEPLifecycle */ = {

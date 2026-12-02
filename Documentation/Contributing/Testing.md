@@ -14,24 +14,14 @@
 ```
 TestApps/AEPCoreSPMTests/AEPCoreSPMTests.xcodeproj
 ├── local package: ../..                          (this repository: AEPCore, AEPServices, ...)
-├── local package: ../../../aepsdk-testutils-ios  (AEPTestUtils)
+├── remote package: aepsdk-testutils-ios          (AEPTestUtils, branch ios27-spm until released)
 ├── remote package: aepsdk-rulesengine-ios        (for @testable import AEPRulesEngine)
 ├── static libraries: AEPCoreMocks, AEPServicesMocks (core-private fixtures)
 └── unit test bundles: AEPCoreTests, AEPServicesTests, AEPIdentityTests,
                        AEPLifecycleTests, AEPSignalTests, AEPIntegrationTests
 ```
 
-Because both local packages are part of the same project, SPM resolves a single copy of `AEPCore`. `AEPTestUtils`'s own dependency on `aepsdk-core-ios` is satisfied by this checkout. This works only when the core checkout folder is named `aepsdk-core-ios`, because SPM derives a local package's identity from its folder name.
-
-## Setup
-
-Check out both repositories side by side:
-
-```
-<workspace>/
-├── aepsdk-core-ios/
-└── aepsdk-testutils-ios/
-```
+`AEPTestUtils` itself depends on `aepsdk-core-ios` by URL. The local package `../..` overrides that remote Core (Xcode's local package override), so the project resolves a single copy of `AEPCore`. This works only when the checkout folder is named `aepsdk-core-ios`, because SwiftPM derives a local package's identity from its folder name; CI checks out into `~/aepsdk-core-ios` for this reason. SwiftPM reports a "Conflicting identity" warning for this override, which is expected. No sibling checkout is needed.
 
 ## Running tests
 
@@ -69,5 +59,5 @@ Run `make setup-deps` before opening `AEPCore.xcodeproj` in Xcode. `make lint` u
 ## Making core changes that affect AEPTestUtils
 
 1. Make the core change and the matching `aepsdk-testutils-ios` change on branches in both repositories.
-2. Run the tests in both repositories against the side-by-side local checkouts (see [Setup](#setup)).
+2. Point core's test project at the `aepsdk-testutils-ios` branch: drag your local `aepsdk-testutils-ios` checkout into the open `AEPCoreSPMTests` project (do not commit that), or push the branch and temporarily change the package requirement.
 3. Release core first, then release `aepsdk-testutils-ios`, raising its minimum `aepsdk-core-ios` version if needed.
