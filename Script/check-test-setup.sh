@@ -75,6 +75,52 @@ print("checked %d test/mock sources, %d project file references" % (len(expected
 sys.exit(bad)
 ' || FAILED=1
 
+echo "== 4. Framework project (release XCFrameworks) matches Package.swift"
+# AEPCore.xcodeproj is only used to build the release XCFrameworks. Its targets list their files
+# explicitly, so this check keeps them in sync with the Sources folders SwiftPM compiles.
+plutil -convert json -o - AEPCore.xcodeproj/project.pbxproj | python3 -c '
+import json, os, sys, glob
+objs = json.load(sys.stdin)["objects"]
+parent = {}
+for k, v in objs.items():
+    for c in v.get("children", []):
+        parent[c] = k
+def full_path(k):
+    parts = []
+    while k in objs:
+        v = objs[k]
+        if v.get("path"):
+            parts.append(v["path"])
+        if v.get("sourceTree") not in (None, "<group>"):
+            break
+        k = parent.get(k)
+    return os.path.normpath(os.path.join(*reversed(parts))) if parts else ""
+bad = 0
+for t in (v for v in objs.values() if v.get("isa") == "PBXNativeTarget"):
+    name = t["name"]
+    if name == "AEPRulesEngine":
+        continue
+    compiled = set()
+    for ph in t["buildPhases"]:
+        if objs[ph]["isa"] in ("PBXSourcesBuildPhase", "PBXResourcesBuildPhase"):
+            for bf in objs[ph].get("files", []):
+                ref = objs[bf].get("fileRef")
+                if ref:
+                    compiled.add(full_path(ref))
+    expected = set(glob.glob(name + "/Sources/**/*.swift", recursive=True) + glob.glob(name + "/Sources/**/*.xcprivacy", recursive=True))
+    for f in sorted(expected - compiled):
+        print("error: %s target is missing %s" % (name, f)); bad = 1
+    for f in sorted(compiled - expected):
+        print("error: %s target builds %s, which SwiftPM does not" % (name, f)); bad = 1
+    for c in objs[t["buildConfigurationList"]]["buildConfigurations"]:
+        bs = objs[c]["buildSettings"]
+        for key, want in (("IPHONEOS_DEPLOYMENT_TARGET", "15.0"), ("TVOS_DEPLOYMENT_TARGET", "15.0")):
+            if bs.get(key, want) != want:
+                print("error: %s %s %s is %s, Package.swift requires %s" % (name, objs[c]["name"], key, bs[key], want)); bad = 1
+    print("%s: %d files in sync" % (name, len(expected)))
+sys.exit(bad)
+' || FAILED=1
+
 if [ "$FAILED" -ne 0 ]; then
   echo "check-test-setup: FAILED"
   exit 1
