@@ -172,9 +172,11 @@ test-swift6-consumer:
 	(sh ./Script/test-swift6-consumer.sh)
 
 # Verifies the package still builds with the minimum supported toolchain (run on Xcode 15.4 in CI).
+# Uses `swift build` because `xcodebuild -scheme` opens AEPCore.xcodeproj when it sits next to Package.swift,
+# and that project uses a file format Xcode 15 cannot read.
 build-min-toolchain:
-	xcodebuild build -scheme AEPCore-Package -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA)-min
-	xcodebuild build -scheme AEPCore-Package -destination "generic/platform=tvOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA)-min
+	swift build --scratch-path build/min-toolchain-ios --sdk "$$(xcrun --sdk iphonesimulator --show-sdk-path)" --triple arm64-apple-ios15.0-simulator
+	swift build --scratch-path build/min-toolchain-tvos --sdk "$$(xcrun --sdk appletvsimulator --show-sdk-path)" --triple arm64-apple-tvos15.0-simulator
 
 integration-tvos-test:
 	@echo "######################################################################"
