@@ -34,8 +34,7 @@ jobs:
       run-test-tvos-unit: true
       run-test-tvos-integration: true
       run-build-xcframework-spm-sample-apps: true
-      run-build-swift6: true
-      run-min-toolchain: true
+      # Swift 6 and minimum toolchain (Xcode 15.4) checks need Xcode versions GitHub runners do not have; CircleCI runs them.
       enable-codecov: true
       result-bundle-path: build
     secrets: inherit
