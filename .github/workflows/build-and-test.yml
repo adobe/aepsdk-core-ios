@@ -22,14 +22,13 @@ jobs:
     # Switch to @gha-ios-5.4.0 once that release is tagged.
     uses: adobe/aepsdk-commons/.github/workflows/ios-spm-build-and-test.yml@ios-spm-support
     with:
-      # API baselines (API/*.json) are generated with Xcode 27, so every job uses Xcode 27 and iOS/tvOS 27 simulators.
-      xcode-version: '27.0'
-      ios-device-names: '["iPhone 18 Pro"]'
-      ios-versions: '["27.0"]'
-      tvos-device-names: '["Apple TV 4K (3rd generation)"]'
-      tvos-versions: '["27.0"]'
+      # GitHub-hosted runners do not ship Xcode 27 yet, so this uses the runner's default Xcode.
+      # api-check needs Xcode 27 (the API baselines are generated with it) and runs in CircleCI validate-code.
+      ios-device-names: '["iPhone 16"]'
+      ios-versions: '["18.5"]'
+      tvos-device-names: '["Apple TV"]'
+      tvos-versions: '["18.5"]'
       run-validate: true
-      run-api-check: true
       run-test-ios-unit: true
       run-test-ios-integration: true
       run-test-tvos-unit: true
