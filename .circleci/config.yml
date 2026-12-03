@@ -69,6 +69,9 @@ workflows:
                 - main
                 - staging
                 - /dev-.*/
+      - swift6:
+          requires:
+            - validate-code
       - build-min-toolchain:
           requires:
             - validate-code
@@ -434,6 +437,25 @@ jobs:
       - run:
           name: Build sample apps
           command: make build-sample-apps
+
+  swift6:
+    resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
+    macos:
+      xcode: 27.0.0
+
+    steps:
+      - checkout
+
+      - run:
+          name: Build SDK in Swift 6 language mode
+          command: make build-swift6
+
+      - run:
+          name: Swift 6 consumer
+          command: make test-swift6-consumer
 
   # Minimum supported toolchain is Xcode 15.3 / Swift 5.10; 15.4 is the oldest image CircleCI provides.
   build-min-toolchain:

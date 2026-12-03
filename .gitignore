@@ -102,3 +102,4 @@ Pods/
 
 # Library package: consumers resolve their own versions
 /Package.resolved
+/Swift6Consumer

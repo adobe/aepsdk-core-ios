@@ -161,6 +161,16 @@ build-sample-apps:
 		xcodebuild build-for-testing -project $(SAMPLE_APPS_PROJECT) -scheme $$scheme -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA) CODE_SIGNING_ALLOWED=NO || exit 1; \
 	done
 
+# Builds the SDK framework targets in Swift 6 language mode. AEPCORE_SWIFT_VERSION is only read by
+# the AEPCore, AEPServices, AEPIdentity, AEPLifecycle and AEPSignal targets, so AEPRulesEngine keeps its own mode.
+build-swift6: setup-deps
+	xcodebuild build -project AEPCore.xcodeproj -scheme AEP-All -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA)-swift6 AEPCORE_SWIFT_VERSION=6.0
+	xcodebuild build -project AEPCore.xcodeproj -scheme AEP-All -destination "generic/platform=tvOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA)-swift6 AEPCORE_SWIFT_VERSION=6.0
+
+# Compiles a Swift 6 consumer that calls the public completion handler APIs from @MainActor code.
+test-swift6-consumer:
+	(sh ./Script/test-swift6-consumer.sh)
+
 # Verifies the package still builds with the minimum supported toolchain (run on Xcode 15.4 in CI).
 build-min-toolchain:
 	xcodebuild build -scheme AEPCore-Package -destination "generic/platform=iOS Simulator" -derivedDataPath $(TEST_DERIVED_DATA)-min
