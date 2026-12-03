@@ -13,6 +13,7 @@ import XCTest
 
 @testable import AEPServices
 @testable import AEPServicesMocks
+@testable import AEPTestUtils
 
 import Foundation
 

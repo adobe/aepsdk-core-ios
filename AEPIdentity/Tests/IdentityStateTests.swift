@@ -13,6 +13,7 @@ import XCTest
 
 import AEPCore
 import AEPCoreMocks
+import AEPTestUtils
 
 @testable import AEPIdentity
 @testable import AEPServices

@@ -12,6 +12,7 @@
 
 @testable import AEPServices
 import AEPServicesMocks
+import AEPTestUtils
 import XCTest
 
 class PersistentHitQueueTests: XCTestCase {

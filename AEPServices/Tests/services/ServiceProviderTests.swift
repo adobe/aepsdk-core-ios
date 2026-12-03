@@ -12,6 +12,7 @@
 @testable import AEPServices
 import XCTest
 import AEPServicesMocks
+import AEPTestUtils
 
 
 class ServiceProviderTests: XCTestCase {

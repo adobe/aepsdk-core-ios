@@ -14,6 +14,7 @@ import XCTest
 
 @testable import AEPCore
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 
 class MobileCoreTrackingTests: XCTestCase {
     override func setUp() {

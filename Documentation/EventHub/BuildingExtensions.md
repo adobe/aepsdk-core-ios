@@ -342,7 +342,7 @@ registerListener(type: EventType.hub, source: EventSource.sharedState) { (event)
 
 #### Testing an Extension
 
-Testing an extension can be done by using the `TestableExtensionRuntime`, this mock can simulate events to and from the `EventHub`, along with simulating shared state updates. The `TestableExtensionRuntime` can be injected into any extension via the `init?(runtime: ExtensionRuntime)` initializer.
+Testing an extension can be done by using the `TestableExtensionRuntime`, this mock can simulate events to and from the `EventHub`, along with simulating shared state updates. The `TestableExtensionRuntime` can be injected into any extension via the `init?(runtime: ExtensionRuntime)` initializer. It is provided by the test-only [AEPTestUtils](https://github.com/adobe/aepsdk-testutils-ios) Swift package; add it to your test targets only.
 
 
 

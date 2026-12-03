@@ -15,4 +15,5 @@
 * [Architecture](./Architecture.md)
 * Contributing
     * [Style Guide](./Contributing/StyleGuide.md)
+    * [Running tests and using AEPTestUtils](./Contributing/Testing.md)
 

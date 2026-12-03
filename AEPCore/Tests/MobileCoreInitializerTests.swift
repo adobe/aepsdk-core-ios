@@ -15,6 +15,7 @@ import XCTest
 
 @testable import AEPCore
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 @testable import AEPServices
 
 class MobileCoreInitializerTests: XCTestCase {

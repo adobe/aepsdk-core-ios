@@ -6,10 +6,12 @@ The AEP SDK offers an extension to quickly inspect, validate, debug data collect
 
 #### Add Assurance to your app
 
-Include the Assurance extension via Cocoapods.
+Add the Assurance extension with Swift Package Manager. In Xcode, select **File > Add Package Dependencies...**, enter `https://github.com/adobe/aepsdk-assurance-ios.git`, and add the `AEPAssurance` product to your app target.
 
-```ruby
-pod 'AEPAssurance','~> 3.0'
+Or, in a `Package.swift`:
+
+```swift
+.package(url: "https://github.com/adobe/aepsdk-assurance-ios.git", .upToNextMajor(from: "5.0.0"))
 ```
 
 #### Update Extension Registration

@@ -60,7 +60,7 @@ workflows:
       - test-tvos-integration:
           requires:
             - validate-code
-      - test-spm-podspec-archive:
+      - build-xcframework-spm-sample-apps:
           requires:
             - validate-code
           filters:
@@ -69,47 +69,33 @@ workflows:
                 - main
                 - staging
                 - /dev-.*/
+      - build-swift6:
+          requires:
+            - validate-code
+      - build-min-toolchain:
+          requires:
+            - validate-code
 
 commands: 
   install_dependencies:
     steps:
-          # restore pods related caches
-      - restore_cache:
-          keys:
-            - 1-gems-{{ checksum "Gemfile.lock" }}
-
-      # make sure we're on the right version of cocoapods
       - run:
-          name: Verify Cocoapods Version
-          command: bundle check || bundle install --path vendor/bundle
-
-      # save cocoapods version gem data
-      - save_cache:
-          key: 1-gems-{{ checksum "Gemfile.lock" }}
-          paths:
-            - vendor/bundle
-
-      - run:
-          name: Pod install
-          command: make ci-pod-install
-      
-      - run:
-          name: Install xcodegen
-          command: brew install xcodegen
+          name: Install SwiftLint
+          command: brew list swiftlint || brew install swiftlint
         
   prestart_ios_simulator:
     steps:
       - macos/preboot-simulator:
           platform: "iOS"
-          device: "iPhone 16"
-          version: "18.5"
+          device: "iPhone 18 Pro"
+          version: "27.0"
 
   prestart_tvos_simulator:
     steps:
       - macos/preboot-simulator:
           platform: "tvOS"
-          device: "Apple TV"
-          version: "18.5"
+          device: "Apple TV 4K (3rd generation)"
+          version: "27.0"
       
   parse_and_upload_coverage:
     description: "Convert .xcresult → Cobertura XML and upload to Codecov"
@@ -162,6 +148,9 @@ commands:
 jobs:
   validate-code:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
       xcode: 27.0.0
 
@@ -180,13 +169,14 @@ jobs:
 
   test-ios-core:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_ios_simulator
 
@@ -200,13 +190,14 @@ jobs:
 
   test-ios-services:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_ios_simulator
 
@@ -220,13 +211,14 @@ jobs:
   
   test-ios-lifecycle:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_ios_simulator
 
@@ -240,13 +232,14 @@ jobs:
 
   test-ios-identity:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_ios_simulator
 
@@ -260,13 +253,14 @@ jobs:
 
   test-ios-signal:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_ios_simulator
 
@@ -280,14 +274,15 @@ jobs:
 
   test-ios-integration:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
 
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_ios_simulator
       
@@ -297,13 +292,14 @@ jobs:
 
   test-tvos-core:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_tvos_simulator
       
@@ -317,13 +313,14 @@ jobs:
 
   test-tvos-services:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_tvos_simulator
       
@@ -337,13 +334,14 @@ jobs:
 
   test-tvos-lifecycle:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_tvos_simulator
       
@@ -357,13 +355,14 @@ jobs:
 
   test-tvos-identity:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_tvos_simulator
       
@@ -377,13 +376,14 @@ jobs:
 
   test-tvos-signal:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_tvos_simulator
       
@@ -397,13 +397,14 @@ jobs:
 
   test-tvos-integration:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
+      xcode: 27.0.0
       
     steps:
       - checkout
-
-      - install_dependencies
 
       - prestart_tvos_simulator
       
@@ -411,25 +412,61 @@ jobs:
           name: Run tvOS integration Tests
           command: make integration-tvos-test
 
-  test-spm-podspec-archive:  
+  build-xcframework-spm-sample-apps:
     resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
     macos:
-      xcode: 16.4.0
-    
+      xcode: 27.0.0
+
     steps:
       - checkout
-
-      - install_dependencies
 
       # verify XCFramework archive builds
       - run:
           name: Build XCFramework
           command: make ci-archive
-      # verify podspec is valid
+
+      # verify SPM consumers can build the package
       - run:
-          name: Test Podspec
-          command: make test-podspec
-      # verify SPM works
-      - run:
-          name: Test SPM 
+          name: Test SPM
           command: make test-SPM-integration
+
+      # verify every sample app builds
+      - run:
+          name: Build sample apps
+          command: make build-sample-apps
+
+  build-swift6:
+    resource_class: m4pro.medium
+    # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
+    # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
+    working_directory: ~/aepsdk-core-ios
+    macos:
+      xcode: 27.0.0
+
+    steps:
+      - checkout
+
+      - run:
+          name: Build SDK in Swift 6 language mode
+          command: make build-swift6
+
+      - run:
+          name: Swift 6 consumer
+          command: make test-swift6-consumer
+
+  # Minimum supported toolchain is Xcode 15.3 / Swift 5.10; 15.4 is the oldest image CircleCI provides.
+  build-min-toolchain:
+    resource_class: m4pro.medium
+    working_directory: ~/aepsdk-core-ios
+    macos:
+      xcode: 15.4.0
+
+    steps:
+      - checkout
+
+      - run:
+          name: Build package with minimum toolchain
+          command: make build-min-toolchain

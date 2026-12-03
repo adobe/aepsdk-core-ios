@@ -16,6 +16,7 @@ import AEPServices
 
 @testable import AEPCore
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 @testable import AEPRulesEngine
 
 class LaunchRulesEngineTests: XCTestCase {

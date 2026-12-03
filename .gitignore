@@ -97,3 +97,9 @@ iOSInjectionProject/
 Pods/
 
 .vscode/
+# AEPRulesEngine sources for the XCFramework build (make setup-deps)
+.deps/
+
+# Library package: consumers resolve their own versions
+/Package.resolved
+/Swift6Consumer

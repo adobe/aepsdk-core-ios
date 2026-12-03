@@ -14,6 +14,7 @@ import XCTest
 
 @testable import AEPServices
 @testable import AEPServicesMocks
+@testable import AEPTestUtils
 
 @available(tvOS, unavailable)
 class FileSystemNamedCollectionTest: XCTestCase {

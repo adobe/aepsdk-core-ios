@@ -14,6 +14,7 @@ import XCTest
 
 @testable import AEPCore
 @testable import AEPCoreMocks
+@testable import AEPTestUtils
 
 class EventHubTests: XCTestCase {
     private static let MOCK_EXTENSION_NAME = "com.adobe.mockExtension"

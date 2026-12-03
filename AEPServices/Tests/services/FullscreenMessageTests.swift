@@ -12,6 +12,7 @@
 #if os(iOS)
     @testable import AEPServices
     @testable import AEPServicesMocks
+@testable import AEPTestUtils
     import Foundation
     import UIKit
     import WebKit
