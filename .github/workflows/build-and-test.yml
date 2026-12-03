@@ -35,7 +35,7 @@ jobs:
       run-test-tvos-unit: true
       run-test-tvos-integration: true
       run-build-xcframework-spm-sample-apps: true
-      run-swift6: true
+      run-build-swift6: true
       run-min-toolchain: true
       enable-codecov: true
       result-bundle-path: build

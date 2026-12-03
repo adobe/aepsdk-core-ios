@@ -69,7 +69,7 @@ workflows:
                 - main
                 - staging
                 - /dev-.*/
-      - swift6:
+      - build-swift6:
           requires:
             - validate-code
       - build-min-toolchain:
@@ -438,7 +438,7 @@ jobs:
           name: Build sample apps
           command: make build-sample-apps
 
-  swift6:
+  build-swift6:
     resource_class: m4pro.medium
     # The local Core package must live in a folder named aepsdk-core-ios so it overrides the
     # Core that AEPTestUtils resolves by URL (SwiftPM package identity comes from the folder name).
