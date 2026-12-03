@@ -141,6 +141,19 @@ test-all-tvos:
 	rm -rf build/$(ALL_TESTS_SCHEME)-tvos.xcresult
 	xcodebuild test -project $(TEST_PROJECT) -scheme $(ALL_TESTS_SCHEME) -destination $(TVOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/$(ALL_TESTS_SCHEME)-tvos.xcresult -enableCodeCoverage YES
 
+# Standard test target names used by the shared aepsdk-commons SPM workflow (ios-spm-build-and-test.yml).
+# Core's functional tests live inside the per module test bundles, so the functional targets are no-ops.
+unit-test-ios: aep-core-unit-test aep-services-unit-test aep-lifecycle-unit-test aep-identity-unit-test aep-signal-unit-test
+
+unit-test-tvos: aep-core-tvos-unit-test aep-services-tvos-unit-test aep-lifecycle-tvos-unit-test aep-identity-tvos-unit-test aep-signal-tvos-unit-test
+
+functional-test-ios functional-test-tvos:
+	@echo "Core functional tests run as part of unit-test-ios / unit-test-tvos."
+
+integration-test-ios: integration-test
+
+integration-test-tvos: integration-tvos-test
+
 check-test-setup:
 	(sh ./Script/check-test-setup.sh)
 
